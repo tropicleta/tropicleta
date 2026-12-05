@@ -1,10 +1,10 @@
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
 
-export const metadata: Metadata = { alternates: { canonical: siteUrl("/nosotros/") },
+export const metadata: Metadata = { alternates: { canonical: canonicalUrl("/nosotros/") },
   title: "Nosotros",
   description: "Tropicleta es un taller de bicicletas y scooters eléctricos en Tierra Amarilla, Región de Atacama.",
 };

@@ -1,12 +1,15 @@
 /**
- * Datos del negocio. ⚠️ Email, redes, horario y referencia de dirección son DUMMY: confirmar con Tropicleta.
- * WhatsApp, ubicación y zonas de cobertura vienen del sitio original.
+ * Datos de contacto publicados. El taller atiende previa coordinación.
  */
 export const site = {
   name: "Tropicleta",
   domain: "tropicleta.com",
   location: "Tierra Amarilla · Región de Atacama",
   address: "Carlos Condell 105, Tierra Amarilla",
+  streetAddress: "Carlos Condell 105",
+  addressLocality: "Tierra Amarilla",
+  addressRegion: "Atacama",
+  mapUrl: "https://www.google.com/maps?cid=16614543370593599727",
   addressNote: "Carlos Condell 105, Tierra Amarilla. Atención con coordinación previa.",
   whatsappNumber: "56976614443",
   whatsappDisplay: "+56 9 7661 4443",
@@ -14,7 +17,7 @@ export const site = {
   email: "hola@tropicleta.com",
   hours: [
     { days: "Atención del taller", time: "Con coordinación previa" },
-    { days: "Retiro de bicicletas", time: "Tierra Amarilla y Copiapó, previa coordinación" },
+    { days: "Retiro de bicicletas", time: "Tierra Amarilla, Paipote y Copiapó, previa coordinación" },
   ],
   socials: [
     { name: "Instagram", href: "https://instagram.com/tropicleta" },
@@ -37,6 +40,7 @@ export const nav = [
 export const footerLinks = {
   taller: [
     { href: "/servicios/", label: "Taller" },
+    { href: "/taller-bicicletas-copiapo/", label: "Taller para Copiapó" },
     { href: "/eventos/", label: "Taller móvil para eventos" },
     { href: "/consejos/", label: "Consejos" },
     { href: "/biometria/", label: "Revisar altura de sillín" },

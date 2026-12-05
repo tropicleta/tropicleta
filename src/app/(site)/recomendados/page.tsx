@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getRecommendations } from "@/lib/queries";
 import { ShopSections } from "@/components/shop/ShopSections";
 import { isMercadoLibreUrl } from "@/lib/affiliate-validation";
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl } from "@/lib/seo";
 import { formatCLP } from "@/lib/format";
 import { CatalogSearch } from "@/components/CatalogSearch";
 import { SortSelect } from "@/components/shop/SortSelect";
@@ -13,7 +13,7 @@ import { matchesSearch } from "@/lib/catalog-search";
 import styles from "./recomendados.module.css";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Recomendados en Mercado Libre", description: "Productos seleccionados por Tropicleta para cuidar tu bicicleta y disfrutar tus salidas. Compra directamente en Mercado Libre.", alternates: { canonical: siteUrl("/recomendados/") } };
+export const metadata: Metadata = { title: "Recomendados en Mercado Libre", description: "Productos seleccionados por Tropicleta para cuidar tu bicicleta y disfrutar tus salidas. Compra directamente en Mercado Libre.", alternates: { canonical: canonicalUrl("/recomendados/") } };
 
 export default async function RecommendationsPage({ searchParams }: { searchParams: Promise<{ categoria?: string; orden?: string; q?: string; p?: string }> }) {
   const { categoria, orden, q, p } = await searchParams;

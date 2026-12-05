@@ -1,9 +1,10 @@
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getService } from "@/lib/queries";
 import { formatCLP } from "@/lib/format";
+import { businessId, workshopAreas } from "@/lib/local-business";
 
 export const dynamic = "force-dynamic";
 
@@ -13,11 +14,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const data = await getService(slug);
   if (!data) return { title: "Servicio no encontrado" };
-  return {
-    alternates: { canonical: siteUrl(`/servicios/${data.service.slug}/`) },
-    title: `${data.service.name} en Tierra Amarilla`,
-    description: data.service.summary ?? `${data.service.name} en Tropicleta, Tierra Amarilla.`,
-  };
+  const { service } = data;
+  return pageMetadata(`/servicios/${service.slug}/`, `${service.name} en Tierra Amarilla`,
+    service.summary || `Cotiza ${service.name.toLowerCase()} en Tropicleta, Tierra Amarilla.`);
 }
 
 export default async function ServicioPage({ params }: Props) {
@@ -30,20 +29,28 @@ export default async function ServicioPage({ params }: Props) {
     "@graph": [
       {
         "@type": "Service",
-        "@id": siteUrl(`/servicios/${s.slug}/#servicio`),
+        "@id": canonicalUrl(`/servicios/${s.slug}/#servicio`),
         name: s.name,
         description: s.summary ?? `${s.name} en Tropicleta, Tierra Amarilla.`,
-        url: siteUrl(`/servicios/${s.slug}/`),
+        url: canonicalUrl(`/servicios/${s.slug}/`),
         serviceType: c.name,
-        provider: { "@id": siteUrl("/#taller") },
-        areaServed: ["Tierra Amarilla", "Copiapó", "Paipote"].map(name => ({ "@type": "Place", name })),
+        provider: { "@id": businessId },
+        areaServed: workshopAreas,
+        ...(s.price && !s.priceFrom ? { offers: {
+          "@type": "Offer",
+          "@id": canonicalUrl(`/servicios/${s.slug}/#oferta`),
+          price: s.price,
+          priceCurrency: "CLP",
+          url: canonicalUrl(`/servicios/${s.slug}/`),
+          offeredBy: { "@id": businessId },
+        } } : {}),
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Servicios", item: siteUrl("/servicios/") },
-          { "@type": "ListItem", position: 3, name: s.name, item: siteUrl(`/servicios/${s.slug}/`) },
+          { "@type": "ListItem", position: 1, name: "Inicio", item: canonicalUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Servicios", item: canonicalUrl("/servicios/") },
+          { "@type": "ListItem", position: 3, name: s.name, item: canonicalUrl(`/servicios/${s.slug}/`) },
         ],
       },
     ],

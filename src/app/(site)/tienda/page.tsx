@@ -1,4 +1,4 @@
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CategorySelect } from "@/components/shop/CategorySelect";
@@ -11,7 +11,7 @@ import { getProductCategories, getProducts, type ProductSort } from "@/lib/queri
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { alternates: { canonical: siteUrl("/tienda/") },
+export const metadata: Metadata = { alternates: { canonical: canonicalUrl("/tienda/") },
   title: "Tienda",
   description: "Productos seleccionados para ciclistas, elegidos para complementar el trabajo del taller Tropicleta.",
 };

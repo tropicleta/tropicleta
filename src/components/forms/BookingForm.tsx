@@ -17,6 +17,8 @@ import type { FormState } from "@/lib/forms";
 import { quoteSavings } from "@/lib/quote-presentation";
 import { applyPromotion } from "@/lib/promotion";
 import { checkPromotion } from "@/actions/promotions";
+import { setVisitAttribution } from "@/lib/visit-session";
+import { discoveryChannels } from "@/lib/visit-source";
 type Catalog = PackageCatalog;
 
 export function BookingForm({ catalog, vehicles, preselected, initialVehicleSlug, initialCategory, minDate, initialNotes }: { catalog: Catalog; vehicles:QuoteVehicle[]; preselected?: string; initialVehicleSlug?:string; initialCategory?:string; minDate: string; initialNotes?: string }) {
@@ -81,7 +83,8 @@ export function BookingForm({ catalog, vehicles, preselected, initialVehicleSlug
     );
 
   return (
-    <form action={action} className="tp-form tp-quote-layout" data-step={step} noValidate onSubmit={e=>{if(step!==3){e.preventDefault();if(chosen.length&&!incomplete&&!selectionError)goStep(step+1);}}}>
+    <form action={action} className="tp-form tp-quote-layout" data-step={step} noValidate onSubmit={e=>{if(step!==3){e.preventDefault();if(chosen.length&&!incomplete&&!selectionError)goStep(step+1);}else{setVisitAttribution(e.currentTarget);}}}>
+      <input type="hidden" name="visitAttribution" />
       <div>
       {state.message && (
         <div className="tp-alert" role="alert">
@@ -173,6 +176,10 @@ export function BookingForm({ catalog, vehicles, preselected, initialVehicleSlug
       <fieldset className="tp-fieldset">
         <legend className="tp-label">Tus datos</legend>
         <Field name="name" label="Nombre" state={state} autoComplete="name" required />
+        <Field name="discoveryChannel" label="¿Cómo conociste Tropicleta?" as="select" state={state} optional defaultValue="">
+          <option value="">Seleccionar</option>
+          {discoveryChannels.map(channel => <option key={channel}>{channel}</option>)}
+        </Field>
         <div className="tp-form-grid">
           <Field name="phone" label="Celular (WhatsApp)" type="tel" inputMode="tel" autoComplete="tel" placeholder="9 1234 5678" state={state} required />
           <Field name="email" label="Email" type="email" autoComplete="email" state={state} optional hint="Para enviarte el comprobante" />

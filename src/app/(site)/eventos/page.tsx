@@ -1,10 +1,10 @@
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { MobileWorkshopGallery } from "@/components/MobileWorkshopGallery";
 
-export const metadata: Metadata = { alternates: { canonical: siteUrl("/eventos/") },
+export const metadata: Metadata = { alternates: { canonical: canonicalUrl("/eventos/") },
   title: "Taller móvil para eventos",
   description: "Llevamos el taller Tropicleta a cicletadas, carreras y eventos ciclistas en la Región de Atacama. Cotiza tu evento.",
 };

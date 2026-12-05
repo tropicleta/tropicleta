@@ -1,4 +1,4 @@
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
@@ -6,7 +6,7 @@ import { posts } from "@/data/posts";
 import { GuideImage } from "@/components/guides/GuideImage";
 import styles from "@/components/guides/GuideImage.module.css";
 
-export const metadata: Metadata = { alternates: { canonical: siteUrl("/consejos/") },
+export const metadata: Metadata = { alternates: { canonical: canonicalUrl("/consejos/") },
   title: "Consejos",
   description: "Consejos de mantención y uso de bicicletas desde el taller Tropicleta en Atacama.",
 };

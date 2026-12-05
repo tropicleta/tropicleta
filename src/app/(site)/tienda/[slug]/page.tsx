@@ -1,4 +1,4 @@
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +6,7 @@ import { AddToCart } from "@/components/cart/AddToCart";
 import { ProductGallery } from "@/components/shop/ProductGallery";
 import { getProduct } from "@/lib/queries";
 import { formatCLP } from "@/lib/format";
+import { JsonLd } from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
 
@@ -15,12 +16,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const data = await getProduct(slug);
   if (!data) return { title: "Producto no encontrado" };
-  return {
-    alternates: { canonical: siteUrl(`/tienda/${data.product.slug}/`) },
-    title: data.product.name,
-    description: data.product.description ?? undefined,
-    openGraph: data.product.images[0] ? { images: [data.product.images[0]] } : undefined,
-  };
+  const { product } = data;
+  return pageMetadata(`/tienda/${product.slug}/`, product.name,
+    product.description || `Consulta precio y disponibilidad de ${product.name} en Tropicleta.`, product.images[0]);
 }
 
 export default async function ProductoPage({ params }: Props) {
@@ -33,20 +31,22 @@ export default async function ProductoPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": canonicalUrl(`/tienda/${p.slug}/#producto`),
     name: p.name,
-    image: p.images,
+    image: p.images.map(image => canonicalUrl(image)),
     description: p.description,
     offers: {
       "@type": "Offer",
       priceCurrency: "CLP",
       price: p.price,
+      url: canonicalUrl(`/tienda/${p.slug}/`),
       availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
     },
   };
 
   return (
     <section className="tp-section" style={{ paddingTop: 40 }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <div className="tp-shell">
         <nav className="tp-breadcrumb" aria-label="Ruta">
           <Link href="/tienda/">Tienda</Link>

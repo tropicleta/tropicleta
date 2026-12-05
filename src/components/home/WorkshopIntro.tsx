@@ -18,6 +18,7 @@ export function WorkshopIntro() {
           <h3>En Tierra Amarilla, cerca de tu próxima salida.</h3>
           <p>Estamos en {site.address}. Atendemos con coordinación previa y ofrecemos retiro y entrega en sectores de Copiapó y Paipote. Confirma disponibilidad y costo según tu ubicación.</p>
           <div className={styles.links}>
+            <Link href="/taller-bicicletas-copiapo/">Servicios y retiro para Copiapó</Link>
             <Link href="/contacto/">Cómo llegar y consultar por retiro <span aria-hidden="true">↗</span></Link>
             <a href={`tel:+${site.whatsappNumber}`}>{site.whatsappDisplay}</a>
           </div>

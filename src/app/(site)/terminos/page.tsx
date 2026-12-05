@@ -1,8 +1,8 @@
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = { alternates: { canonical: siteUrl("/terminos/") }, title: "Términos y condiciones", robots: { index: true } };
+export const metadata: Metadata = { alternates: { canonical: canonicalUrl("/terminos/") }, title: "Términos y condiciones", robots: { index: true } };
 
 export default function TerminosPage() {
   return (

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl } from "@/lib/seo";
 import { SuspensionGuide } from "./SuspensionGuide";
 import styles from "./sag.module.css";
 import { sagReferences } from "@/data/sag-references";
@@ -8,7 +8,7 @@ import { sagReferences } from "@/data/sag-references";
 export const metadata: Metadata = {
   title: "Ajusta tu suspensión: SAG y rebote",
   description: "Aprende a configurar tu suspensión en tres pasos: prepara tu bici, calcula el SAG y afina el rebote con una prueba práctica.",
-  alternates: { canonical: siteUrl("/calculador-sag/") },
+  alternates: { canonical: canonicalUrl("/calculador-sag/") },
 };
 
 export default function SagPage() {

@@ -1,0 +1,2 @@
+[context.production]
+  command = "npm run build && node scripts/netlify-commercial-migration.cjs"

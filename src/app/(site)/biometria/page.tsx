@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl } from "@/lib/seo";
 import { BikeFit } from "@/components/biometria/BikeFit";
 
 export const metadata: Metadata = {
   title: "Revisa la altura de tu sillín",
   description: "Revisa la altura del sillín con una foto si estás solo o cámara en vivo con ayuda. Referencia estática de rodilla, análisis local y guía paso a paso.",
-  alternates: { canonical: siteUrl("/biometria/") },
+  alternates: { canonical: canonicalUrl("/biometria/") },
 };
 
 export default function BiometriaPage() {

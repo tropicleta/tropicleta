@@ -1,4 +1,4 @@
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
-  return post ? { alternates: { canonical: siteUrl(`/consejos/${post.slug}/`) }, title: post.title, description: post.excerpt } : { title: "Artículo no encontrado" };
+  return post ? { alternates: { canonical: canonicalUrl(`/consejos/${post.slug}/`) }, title: post.title, description: post.excerpt } : { title: "Artículo no encontrado" };
 }
 
 export default async function PostPage({ params }: Props) {
@@ -27,11 +27,11 @@ export default async function PostPage({ params }: Props) {
     "@type": "Article",
     headline: post.title,
     description: post.excerpt,
-    mainEntityOfPage: siteUrl(`/consejos/${post.slug}/`),
-    image: siteUrl(`/guias/${post.slug}.svg`),
+    mainEntityOfPage: canonicalUrl(`/consejos/${post.slug}/`),
+    image: canonicalUrl(`/guias/${post.slug}.svg`),
     datePublished: post.date,
-    author: { "@type": "Organization", "@id": siteUrl("/#taller"), name: "Tropicleta", url: siteUrl("/nosotros/") },
-    publisher: { "@id": siteUrl("/#taller") },
+    author: { "@type": "Organization", "@id": canonicalUrl("/#taller"), name: "Tropicleta", url: canonicalUrl("/nosotros/") },
+    publisher: { "@id": canonicalUrl("/#taller") },
   };
 
   return (

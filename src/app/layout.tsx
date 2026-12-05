@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { siteUrl } from "@/lib/site-url";
+import { canonicalUrl } from "@/lib/seo";
 import "./globals.css";
 import "./ui.css";
 import "./brand.css";
@@ -25,7 +25,7 @@ const luckiest = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl()),
+  metadataBase: new URL(canonicalUrl("/")),
   title: {
     default: "Tropicleta — Taller de bicicletas en Tierra Amarilla",
     template: "%s · Tropicleta",

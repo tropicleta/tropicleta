@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { siteUrl } from "@/lib/site-url";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { ServiceCarousel } from "@/components/ServiceCarousel";
@@ -13,9 +13,9 @@ import { AnimatedEmblem } from "@/components/AnimatedEmblem";
 import { getRecommendations } from "@/lib/queries";
 
 export const metadata: Metadata = {
- title: { absolute: "Taller de bicicletas en Tierra Amarilla y Copiapó | Tropicleta" },
- description: "Taller en Carlos Condell 105, Tierra Amarilla. Mantención y reparación de bicicletas, retiro y entrega en Copiapó y Paipote. Cotiza online.",
- alternates: { canonical: siteUrl("/") },
+  ...pageMetadata("/", "Taller de bicicletas en Tierra Amarilla y Copiapó",
+    "Taller en Carlos Condell 105, Tierra Amarilla. Mantención y reparación de bicicletas, retiro y entrega en Copiapó y Paipote. Cotiza online."),
+  title: { absolute: "Taller de bicicletas en Tierra Amarilla y Copiapó | Tropicleta" },
 };
 
 export const dynamic = "force-dynamic";

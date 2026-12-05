@@ -16,10 +16,13 @@ import { shortServiceName } from "@/lib/service-visuals";
 import { selectionSchema } from "@/lib/quote-selection";
 import { findPromotion } from "@/lib/promotions";
 import { applyPromotion } from "@/lib/promotion";
+import { commercialAttribution } from "@/lib/commercial-attribution";
+import { discoveryChannels } from "@/lib/visit-source";
 
 export async function createBooking(_prev: FormState, fd: FormData): Promise<FormState> {
   if (!(await allowPublicSubmission("createBooking"))) return { message: "Demasiados intentos. Espera 15 minutos antes de volver a intentar." };
   const values = formToObject(fd);
+  delete values.visitAttribution;
   const parsed = bookingSchema.safeParse(values);
   if (!parsed.success) return { errors: zodErrors(parsed.error), values };
   const d = parsed.data;
@@ -66,6 +69,8 @@ export async function createBooking(_prev: FormState, fd: FormData): Promise<For
         ...quote,
         transportMode: d.pickup ? d.transportMode : null,
         customerNotes: d.notes ?? null,
+        acquisition: commercialAttribution(fd.get("visitAttribution")),
+        discovery: discoveryChannels.find(channel => channel === values.discoveryChannel),
       },
       notes: [packageDetail, quoteText, d.notes].filter(Boolean).join("\n"),
     });
