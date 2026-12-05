@@ -33,6 +33,7 @@ const localPath = "/taller-bicicletas-copiapo/";
 const local = await page(localPath);
 assert.equal([...local.matchAll(/<h1\b/g)].length, 1);
 assert.match(local, /Carlos Condell 105, Tierra Amarilla/);
+assert.match(local, /<title>[^<]*Copiapó con retiro a domicilio[^<]*<\/title>/);
 assert.ok(local.includes(`<link rel="canonical" href="${canonicalOrigin}${localPath}"`));
 assert.ok((await page(localPath + "?utm_source=chatgpt.com")).includes(`<link rel="canonical" href="${canonicalOrigin}${localPath}"`));
 assert.ok(local.includes('property="og:url"') && local.includes('name="twitter:card"'));
@@ -45,6 +46,16 @@ const localGraph = jsonLd(local).flatMap(data => data["@graph"] ?? []);
 assert.ok(localGraph.some(node => node["@type"] === "WebPage" && node.about["@id"] === `${canonicalOrigin}/#taller`));
 const offers = localGraph.find(node => node["@type"] === "OfferCatalog").itemListElement;
 assert.ok(offers.length > 0);
+const fullMaintenance = offers.find(offer => new URL(offer.url).pathname === "/servicios/mantencion-completa/");
+if (fullMaintenance) {
+  assert.match(local, /Ejemplo en Copiapó/);
+  const transport = local.match(/<th scope="row">Copiapó<\/th><td>[^<]+<\/td><td>([^<]+)<\/td>/);
+  assert.ok(transport, "The displayed round-trip rate for Copiapó is available");
+  const total = fullMaintenance.price + Number(transport[1].replace(/\D/g, ""));
+  assert.ok(local.includes(`<strong>${new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP" }).format(total)}</strong>`));
+} else {
+  assert.doesNotMatch(local, /Ejemplo en Copiapó/);
+}
 for (const offer of offers) {
   assert.equal(offer.priceCurrency, "CLP");
   const offerPath = new URL(offer.url).pathname;

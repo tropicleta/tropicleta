@@ -10,7 +10,7 @@ import { oneWayPrices, pickupPrices } from "@/lib/service-quote";
 
 const path = "/taller-bicicletas-copiapo/";
 const title = "Taller de bicicletas para Copiapó";
-const description = "Cotiza mantención de bicicletas, suspensiones MTB y mecánica de scooters. Taller en Tierra Amarilla con retiro y entrega de bicicletas en Copiapó y Paipote.";
+const description = "Cotiza la mantención o reparación de tu bicicleta con retiro y entrega en Copiapó y Paipote. Revisa precios y tarifas. Taller en Tierra Amarilla, con diagnóstico gratuito.";
 const featured = [
   "mantencion-completa",
   "mantencion-basica",
@@ -22,7 +22,7 @@ const featured = [
   "frenos-scooter",
 ];
 
-export const metadata = pageMetadata(path, title, description);
+export const metadata = pageMetadata(path, `${title} con retiro a domicilio`, description);
 export const dynamic = "force-dynamic";
 
 export default async function CopiapoWorkshopPage() {
@@ -113,6 +113,9 @@ export default async function CopiapoWorkshopPage() {
               </tr>)}</tbody>
             </table>
           </div>
+          {fullService && fullService.price !== null && fullService.price > 0 && !fullService.priceFrom && (
+            <p>Ejemplo en Copiapó. Una mantención completa de {formatCLP(fullService.price)} más retiro y entrega de {formatCLP(pickupPrices["Copiapó"])} suma <strong>{formatCLP(fullService.price + pickupPrices["Copiapó"])}</strong>. Es un estimado en pesos chilenos antes de descuentos, repuestos y trabajos adicionales. El taller confirma el presupuesto tras el diagnóstico.</p>
+          )}
 
           <h2>¿Dónde puedo mantener una suspensión MTB en Atacama?</h2>
           <p>En el taller Tropicleta de Tierra Amarilla puedes cotizar servicio de botellas, mantención de horquilla de aire o servicio de amortiguador trasero. Indica la marca, el modelo y qué síntomas notas para que el taller confirme el alcance y la disponibilidad de repuestos. Para aprender a medir el hundimiento inicial de la suspensión, usa la <Link href="/calculador-sag/">guía de SAG y rebote</Link>.</p>
