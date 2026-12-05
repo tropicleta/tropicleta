@@ -1,7 +1,5 @@
 "use server";
 
-import { commercialAttribution } from "@/lib/commercial-attribution";
-
 import { allowPublicSubmission } from "@/lib/public-limit";
 
 import { db, schema } from "@/db";
@@ -37,7 +35,6 @@ export async function startCheckout(_prev: CheckoutState, fd: FormData): Promise
 
 async function checkout(fd: FormData): Promise<CheckoutState> {
   const values = formToObject(fd);
-  delete values.visitAttribution;
   const parsed = checkoutSchema.safeParse(values);
   if (!parsed.success) return { errors: zodErrors(parsed.error), values };
   const d = parsed.data;
@@ -85,7 +82,6 @@ async function checkout(fd: FormData): Promise<CheckoutState> {
       commune: d.deliveryMethod === "despacho" ? d.commune! : null,
       address: d.deliveryMethod === "despacho" ? d.address! : null,
       notes: d.notes || null,
-      acquisition: commercialAttribution(fd.get("visitAttribution")),
       subtotal,
       shipping,
       total,
