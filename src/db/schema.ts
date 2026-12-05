@@ -24,6 +24,7 @@ export const visitDaily = pgTable("visit_daily", {
   campaign: varchar("campaign", { length: 80 }).notNull().default(""),
   views: integer("views").notNull().default(0),
   visits: integer("visits").notNull().default(0),
+  whatsappClicks: integer("whatsapp_clicks").notNull().default(0),
 }, table => [primaryKey({ columns: [table.day, table.path, table.source, table.campaign] })]);
 
 export const tropibotRecords = pgTable("tropibot_records", {
@@ -202,6 +203,7 @@ export const orders = pgTable("orders", {
   paymentId: text("payment_id"),
   authorizationCode: text("authorization_code"),
   paymentDetails: jsonb("payment_details"),
+  acquisition: jsonb("acquisition").$type<{ source: string; campaign: string; landing: string }>(),
   paidAt: timestamp("paid_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),

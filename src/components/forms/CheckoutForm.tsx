@@ -7,6 +7,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { Field } from "@/components/Field";
 import { SubmitButton } from "@/components/SubmitButton";
 import { deliveryCommunes, shopRules } from "@/data/shop";
+import { setVisitAttribution } from "@/lib/visit-session";
 import { formatCLP } from "@/lib/format";
 
 export function CheckoutForm({ mpAvailable, testPayments, notice }: { mpAvailable: boolean; testPayments: boolean; notice?: string }) {
@@ -51,7 +52,8 @@ export function CheckoutForm({ mpAvailable, testPayments, notice }: { mpAvailabl
 
   return (
     <>
-      <form action={action} className="tp-two-col" noValidate>
+      <form action={action} className="tp-two-col" noValidate onSubmit={event => setVisitAttribution(event.currentTarget)}>
+        <input type="hidden" name="visitAttribution" />
         <div className="tp-panel tp-form">
           {(notice || state.message) && (
             <div className="tp-alert" role="alert">
