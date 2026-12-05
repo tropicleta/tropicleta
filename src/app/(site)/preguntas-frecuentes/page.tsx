@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { faqs } from "@/data/faq";
 import { JsonLd } from "@/components/JsonLd";
-import Link from "next/link";
 
 export const metadata: Metadata = { alternates: { canonical: canonicalUrl("/preguntas-frecuentes/") },
   title: "Preguntas frecuentes",
@@ -26,7 +25,6 @@ export default function FaqPage() {
       </PageHero>
       <section className="tp-section">
         <div className="tp-shell" style={{ maxWidth: 860 }}>
-          <p>Si estás en Copiapó o Paipote, consulta <Link href="/taller-bicicletas-copiapo/">precios del taller y tarifas de retiro y entrega</Link>.</p>
           {groups.map((g) => (
             <div key={g} style={{ marginBottom: 34 }}>
               <h2 className="tp-display tp-category-heading">{g}</h2>

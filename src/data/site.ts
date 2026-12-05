@@ -40,7 +40,6 @@ export const nav = [
 export const footerLinks = {
   taller: [
     { href: "/servicios/", label: "Taller" },
-    { href: "/taller-bicicletas-copiapo/", label: "Taller para Copiapó" },
     { href: "/eventos/", label: "Taller móvil para eventos" },
     { href: "/consejos/", label: "Consejos" },
     { href: "/biometria/", label: "Revisar altura de sillín" },

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { BookingForm } from "@/components/forms/BookingForm";
 import { getServiceCatalog, getQuoteVehicles } from "@/lib/queries";
@@ -12,9 +11,5 @@ export default async function ServiciosPage({ searchParams }: { searchParams: Pr
   const tomorrow = new Date(Date.now() + 86400000).toLocaleDateString("en-CA", { timeZone: "America/Santiago" });
   return <><section className="tp-hero tp-page-hero tp-services-hero"><div className="tp-shell" style={{position:"relative",zIndex:1}}><span className="tp-kicker">Taller Tropicleta</span><h1 className="tp-display">Taller.</h1><p className="tp-hero-copy">Elige lo que necesita tu bici o scooter, revisa cómo se suma cada servicio y envía tu cotización. Atendemos en Carlos Condell 105, Tierra Amarilla, con retiro y entrega en Copiapó y Paipote. Si quieres, solicita tu hora en el mismo lugar.</p></div></section><section className="tp-section tp-services-section"><div className="tp-shell">
     <BookingForm key={[servicio,vehiculo,categoria].filter(Boolean).join("|") || "cotizacion"} vehicles={vehicles} catalog={catalog} preselected={servicio} initialVehicleSlug={vehiculo} initialCategory={catalog.some(c=>c.slug===categoria)?categoria:undefined} minDate={tomorrow} /></div></section>
-    <section className="tp-section"><div className="tp-shell">
-      <h2>Retiro y entrega para Copiapó y Paipote</h2>
-      <p>Consulta los servicios, precios y tarifas por sector en nuestra <Link href="/taller-bicicletas-copiapo/">guía del taller para Copiapó</Link>.</p>
-    </div></section>
     </>;
 }

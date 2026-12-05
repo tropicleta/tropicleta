@@ -36,7 +36,10 @@ assert.match(local, /Carlos Condell 105, Tierra Amarilla/);
 assert.ok(local.includes(`<link rel="canonical" href="${canonicalOrigin}${localPath}"`));
 assert.ok((await page(localPath + "?utm_source=chatgpt.com")).includes(`<link rel="canonical" href="${canonicalOrigin}${localPath}"`));
 assert.ok(local.includes('property="og:url"') && local.includes('name="twitter:card"'));
-assert.ok(home.includes(`href="${localPath}"`) && catalog.includes(`href="${localPath}"`));
+const faq = await page("/preguntas-frecuentes/");
+for (const existingPage of [home, catalog, faq]) {
+  assert.ok(!existingPage.includes(`href="${localPath}"`), "Existing pages must retain their original navigation");
+}
 assert.ok(sitemap.includes(`${canonicalOrigin}${localPath}`) && !sitemap.includes("/checkout/"));
 const localGraph = jsonLd(local).flatMap(data => data["@graph"] ?? []);
 assert.ok(localGraph.some(node => node["@type"] === "WebPage" && node.about["@id"] === `${canonicalOrigin}/#taller`));
